@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.switter'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.switter'
+        minSdk 26
+        targetSdk 35
+        versionCode 8
+        versionName '1.9.0'
+        manifestPlaceholders.launcherLabel = 'switter'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    bundle { language { enableSplit = false } }
+    sourceSets { androidTest.java.srcDirs += 'src/test/java' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            manifestPlaceholders.launcherLabel = 'switter (test)'
+        }
+        release { minifyEnabled false }
+    }
+    lint { abortOnError true }
+}
+dependencies {
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'org.jsoup:jsoup:1.18.3'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+}

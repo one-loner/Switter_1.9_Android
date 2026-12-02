@@ -1,0 +1,11 @@
+
+app.switter.ArchiveSearchTest:......
+app.switter.ClientTest:..................
+app.switter.DeviceTest:......
+app.switter.FeatureDeviceTest:..
+
+Time: 75.355
+
+OK (32 tests)
+
+
